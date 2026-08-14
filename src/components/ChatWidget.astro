@@ -162,7 +162,7 @@ const labels = t[lang] || t.en;
       return;
     }
     const list = matches
-      .map((m) => `<a href="${m.url}">${m.title}</a>`)
+      .map((m) => `<a href="${escapeHtml(m.url)}">${escapeHtml(m.title)}</a>`)
       .join('');
     addMsg(`${labels.matchesIntro}<div class="chat-links">${list}</div>`, 'bot');
     showTalkToRepButton();
